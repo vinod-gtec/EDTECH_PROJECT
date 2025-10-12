@@ -7,3 +7,4 @@ Flask
 Flask-Cors
 requests
 python-dotenv
+gunicorn==21.2.0
