@@ -17,6 +17,18 @@ env_path = os.path.join(os.path.dirname(__file__), '.env')
 if os.path.exists(env_path):
     load_dotenv(env_path)
 
+from flask import send_from_directory
+import os
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_frontend(path):
+    if path != "" and os.path.exists(f"frontend/{path}"):
+        return send_from_directory("frontend", path)
+    else:
+        return send_from_directory("frontend", "index.html")
+
+
 app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend
 
