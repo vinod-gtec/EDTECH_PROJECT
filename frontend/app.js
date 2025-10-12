@@ -33,7 +33,7 @@ askBtn.addEventListener('click', async () => {
   resultDiv.innerHTML = '';
 
   try {
-    const response = await fetch('http://localhost:5000/api/ask', {
+    const response = await fetch('https://edumcp-backend.onrender.com/api/ask', {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json',
