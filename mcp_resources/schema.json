@@ -1,0 +1,25 @@
+{
+  "name": "EduMCP Tutor Protocol",
+  "version": "1.0",
+  "description": "Model Context Protocol for AI tutoring. Exposes content_fetcher, progress_tracker, and quiz_generator tools.",
+  "tools": [
+    {
+      "name": "content_fetcher",
+      "description": "Fetches topic summaries from Wikipedia for instant context retrieval.",
+      "input": "topic",
+      "output": "extract"
+    },
+    {
+      "name": "progress_tracker",
+      "description": "Tracks which topics the student has learned.",
+      "input": "student_id, topic",
+      "output": "updated progress in student_data.json"
+    },
+    {
+      "name": "quiz_generator",
+      "description": "Generates a quiz question based on the learned topic.",
+      "input": "topic",
+      "output": "quiz question"
+    }
+  ]
+}
