@@ -11,6 +11,8 @@ import os
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
+app = Flask(__name__)
+
 
 # Load environment variables
 env_path = os.path.join(os.path.dirname(__file__), '.env')
@@ -29,7 +31,6 @@ def serve_frontend(path):
         return send_from_directory("frontend", "index.html")
 
 
-app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend
 
 # Tutor agent instance
